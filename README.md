@@ -58,6 +58,10 @@ The `close_value` field represents the value associated with a sales opportunity
 
 The project uses MySQL 8.0+ for Common Table Expressions and window functions.
 
+## Project Status
+
+**Status:** In Progress — SQL queries completed and validated; business insights and project documentation are under development.
+
 ## Author
 
-Data Analytics Portfolio Project
+Data Analytics Portfolio Project - Angélica Santos
