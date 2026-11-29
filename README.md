@@ -54,13 +54,13 @@ The SQL exercises are organized by topic to demonstrate a progressive applicatio
 
 ## Important Notes
 
-The `close_value` field represents the value associated with a sales opportunity. It should not automatically be interpreted as realized revenue.
+The "close_value" field represents the value associated with a sales opportunity. It should not automatically be interpreted as realized revenue.
 
 The project uses MySQL 8.0+ for Common Table Expressions and window functions.
 
 ## Project Status
 
-**Status:** In Progress — SQL queries completed and validated; business insights and project documentation are under development.
+**Status:** SQL queries completed, tested, and validated. Selected queries were refined to improve data completeness and analytical accuracy. Business insights and documentation are being finalized.
 
 ## Author
 
