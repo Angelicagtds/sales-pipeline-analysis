@@ -39,28 +39,47 @@ ORDER BY success_rate DESC;
 
 
 -- 30. Classify sales agents into high, medium, and low performance groups.
-WITH Performance AS (
+
+-- Exercise 30: Classify all sales agents based on won opportunity value
+-- Includes agents with no recorded opportunities.
+
+WITH agent_performance AS (
     SELECT
-        sales_agent,
-        SUM(close_value) AS total_won_value
-    FROM sales_pipeline
-    WHERE deal_stage = 'Won'
-    GROUP BY sales_agent
+        st.sales_agent,
+        COALESCE(
+            SUM(
+                CASE
+                    WHEN sp.deal_stage = 'Won'
+                    THEN sp.close_value
+                    ELSE 0
+                END
+            ), 0
+        ) AS total_won_value
+    FROM sales_teams AS st
+    LEFT JOIN sales_pipeline AS sp
+        ON st.sales_agent = sp.sales_agent
+    GROUP BY st.sales_agent
 ),
-Ranking AS (
+
+ranking AS (
     SELECT
         sales_agent,
         total_won_value,
-        NTILE(3) OVER (ORDER BY total_won_value DESC) AS agent_rank
-    FROM Performance
+        NTILE(3) OVER (
+            ORDER BY total_won_value DESC
+        ) AS agent_rank
+    FROM agent_performance
 )
+
 SELECT
     sales_agent,
     total_won_value,
-    CASE
-        WHEN agent_rank = 1 THEN 'High Performance'
-        WHEN agent_rank = 2 THEN 'Medium Performance'
-        ELSE 'Low Performance'
+    CASE agent_rank
+        WHEN 1 THEN 'High'
+        WHEN 2 THEN 'Medium'
+        ELSE 'Low'
     END AS sales_performance
-FROM Ranking
+FROM ranking
 ORDER BY total_won_value DESC;
+
+
