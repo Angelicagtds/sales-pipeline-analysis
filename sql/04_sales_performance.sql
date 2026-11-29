@@ -20,27 +20,42 @@ LIMIT 1;
 
 
 -- 25. Calculate the success rate for each sales agent.
+-- Win rate = Won opportunities / (Won + Lost opportunities).
+
 SELECT
     sales_agent,
+
     SUM(CASE
         WHEN deal_stage = 'Won' THEN 1
         ELSE 0
     END) AS won_opportunities,
-    COUNT(*) AS total_opportunities,
+
+    SUM(CASE
+        WHEN deal_stage = 'Lost' THEN 1
+        ELSE 0
+    END) AS lost_opportunities,
+
     ROUND(
-        SUM(CASE
+        100.0 * SUM(CASE
             WHEN deal_stage = 'Won' THEN 1
             ELSE 0
-        END) * 100.0 / COUNT(*), 2
-    ) AS success_rate
+        END)
+        /
+        NULLIF(
+            SUM(CASE
+                WHEN deal_stage IN ('Won', 'Lost') THEN 1
+                ELSE 0
+            END), 0
+        ), 2
+    ) AS win_rate_pct
+
 FROM sales_pipeline
 GROUP BY sales_agent
-ORDER BY success_rate DESC;
+ORDER BY win_rate_pct DESC;
+
 
 
 -- 30. Classify sales agents into high, medium, and low performance groups.
-
--- Exercise 30: Classify all sales agents based on won opportunity value
 -- Includes agents with no recorded opportunities.
 
 WITH agent_performance AS (
