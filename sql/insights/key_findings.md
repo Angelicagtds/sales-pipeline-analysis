@@ -1,6 +1,6 @@
 # Key Findings – Sales Pipeline Analysis
 
-## 1. Product Performance and Conversion Efficiency
+## Product Performance and Conversion Efficiency
 
 The analysis of sales opportunities by product revealed differences in both sales volume and conversion efficiency.
 
