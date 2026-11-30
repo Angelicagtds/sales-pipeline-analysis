@@ -49,7 +49,22 @@ Further investigation into lost opportunities could help identify the reasons be
 
 The analysis shows that the product with the highest number of lost opportunities is not necessarily the one with the lowest conversion rate.
 
-Therefore, both opportunity volume and conversion rate should be considered when evaluating product performance.
+## Sales Agent Performance
+
+### Key Findings
+
+- Lajuana Vencil recorded the highest loss rate among the sales agents shown in the analysis, at 45.02%.
+- Markita Hansen followed with a loss rate of 42.73%.
+- Donn Cantrell handled the highest opportunity volume among the five agents highlighted, with 275 opportunities and a loss rate of 42.55%.
+
+### Business Interpretation
+
+Evaluating sales performance based only on the number of lost opportunities can be misleading. Loss rates provide additional context by considering the proportion of unsuccessful deals relative to each agent's total opportunities.
+
+### Business Recommendation
+
+Investigate the sales processes and potential challenges faced by agents with higher loss rates. This may help identify opportunities for improving sales conversion and reducing unsuccessful deals.
+
 
 ### Business Recommendation
 
