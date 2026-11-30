@@ -17,7 +17,20 @@ The results demonstrate that a high sales volume does not necessarily indicate g
 
 GTX Basic generates substantial sales volume but also has a high number of lost opportunities. Meanwhile, MG Special combines the highest conversion rate with a strong number of successful opportunities.
 
-These findings highlight the importance of monitoring both sales volume and conversion rates to evaluate product performance.
+## Sector Performance
+
+### Key Findings
+
+- The Retail sector recorded the highest number of sales opportunities, with 1,267 opportunities, including 799 won and 468 lost deals.
+- The Technology sector recorded 1,058 opportunities, with 671 won and 387 lost deals.
+- The Finance sector presented the highest loss rate among the analyzed sectors, at 38.83%.
+
+### Business Interpretation
+
+The Retail sector leads in opportunity volume and total won value, while the Finance sector shows the greatest proportion of lost opportunities.
+
+These results highlight the importance of analyzing both sales volume and conversion performance when evaluating business results.
+
 
 ### Business Recommendation
 
